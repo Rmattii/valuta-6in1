@@ -26,8 +26,14 @@ jobs:
       - name: Ensure Android SDK 34 is available
         run: |
           SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_DIR" >> "$GITHUB_ENV"
+          if [ ! -d "$SDK_DIR/platforms/android-34" ] || [ ! -d "$SDK_DIR/build-tools/34.0.0" ]; then
+            set +o pipefail
+            yes | "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+            set -o pipefail
+            "$SDK_DIR/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
+          fi
 
       - name: Generate Android WebView project
         run: |
@@ -169,36 +175,62 @@ jobs:
           EOF
 
           python3 - << 'PY'
-          import os
-          from PIL import Image, ImageDraw, ImageFont
+          import struct, zlib
 
-          sizes = {
-              'mipmap-mdpi': 48,
-              'mipmap-hdpi': 72,
-              'mipmap-xhdpi': 96,
-              'mipmap-xxhdpi': 144,
-              'mipmap-xxxhdpi': 192,
-          }
+          # Zero-dependency pure Python PNG generator for a rounded blue launcher icon with white "6⇄1" mark
+          def write_png(path, size):
+              rows = []
+              r_corner = size * 0.22
+              for y in range(size):
+                  row = bytearray([0])
+                  for x in range(size):
+                      # Rounded rect alpha mask
+                      cx = min(max(x, r_corner), size - 1 - r_corner)
+                      cy = min(max(y, r_corner), size - 1 - r_corner)
+                      dx, dy = x - cx, y - cy
+                      if dx * dx + dy * dy > r_corner * r_corner:
+                          row.extend((0, 0, 0, 0))
+                          continue
+                      # Diagonal blue-to-indigo gradient
+                      t = (x + y) / (2.0 * max(1, size - 1))
+                      rr = int(37 + (79 - 37) * t)
+                      gg = int(99 + (70 - 99) * t)
+                      bb = int(235 + (229 - 235) * t)
+                      # Simple crisp exchange arrows / coin badge in center
+                      nx = (x - size * 0.5) / (size * 0.5)
+                      ny = (y - size * 0.5) / (size * 0.5)
+                      dist = (nx * nx + ny * ny) ** 0.5
+                      in_ring = 0.52 <= dist <= 0.62
+                      # Two horizontal exchange bars inside ring
+                      top_bar = (-0.30 <= nx <= 0.30) and (-0.22 <= ny <= -0.10)
+                      bot_bar = (-0.30 <= nx <= 0.30) and (0.10 <= ny <= 0.22)
+                      top_tip = (0.14 <= nx <= 0.34) and (abs(ny + 0.16) <= (0.34 - nx) * 0.9)
+                      bot_tip = (-0.34 <= nx <= -0.14) and (abs(ny - 0.16) <= (nx + 0.34) * 0.9)
+                      if in_ring or top_bar or bot_bar or top_tip or bot_tip:
+                          row.extend((255, 255, 255, 255))
+                      else:
+                          row.extend((rr, gg, bb, 255))
+                  rows.append(bytes(row))
 
-          if os.path.exists('icon-512.png'):
-              base = Image.open('icon-512.png').convert('RGBA')
-              for folder, sz in sizes.items():
-                  base.resize((sz, sz), Image.LANCZOS).save(f'app/src/main/res/{folder}/ic_launcher.png')
-          else:
-              for folder, sz in sizes.items():
-                  img = Image.new('RGBA', (sz, sz), (0, 0, 0, 0))
-                  draw = ImageDraw.Draw(img)
-                  r = int(sz * 0.22)
-                  draw.rounded_rectangle([(0, 0), (sz - 1, sz - 1)], radius=r, fill=(37, 99, 235, 255))
-                  try:
-                      font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(sz * 0.30))
-                  except Exception:
-                      font = ImageFont.load_default()
-                  txt = '6в1'
-                  bb = draw.textbbox((0, 0), txt, font=font)
-                  tw, th = bb[2] - bb[0], bb[3] - bb[1]
-                  draw.text(((sz - tw) / 2, (sz - th) / 2 - bb[1]), txt, fill=(255, 255, 255, 255), font=font)
-                  img.save(f'app/src/main/res/{folder}/ic_launcher.png')
+              raw = b''.join(rows)
+              def chunk(tag, data):
+                  return struct.pack('!I', len(data)) + tag + data + struct.pack('!I', zlib.crc32(tag + data) & 0xffffffff)
+
+              png = b'\x89PNG\r\n\x1a\n'
+              png += chunk(b'IHDR', struct.pack('!IIBBBBB', size, size, 8, 6, 0, 0, 0))
+              png += chunk(b'IDAT', zlib.compress(raw, 6))
+              png += chunk(b'IEND', b'')
+              with open(path, 'wb') as f:
+                  f.write(png)
+
+          for folder, sz in [
+              ('mipmap-mdpi', 48),
+              ('mipmap-hdpi', 72),
+              ('mipmap-xhdpi', 96),
+              ('mipmap-xxhdpi', 144),
+              ('mipmap-xxxhdpi', 192),
+          ]:
+              write_png(f'app/src/main/res/{folder}/ic_launcher.png', sz)
           PY
 
       - name: Build Debug APK
