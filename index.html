@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Валюты 6в1" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRmNDZlNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjU0JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNjgiPjbih4QxPC90ZXh0Pgo8L3N2Zz4=" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRmNDZlNSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjU0JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZmZmZiIgZm9udC1mYW1pbHk9IkludGVyLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxNjgiPjbih4QxPC90ZXh0Pgo8L3N2Zz4=" />
+  <link rel="manifest" href="./manifest.json" crossorigin="use-credentials" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <title>Конвертер валют: USD, EUR, UAH, MDL, RUP (ПМР), RUB</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .active-card-ring {
+      box-shadow: 0 0 0 2px #3b82f6, 0 8px 20px -4px rgba(59, 130, 246, 0.25);
+    }
+    .keypad-btn:active {
+      transform: scale(0.96);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200 select-none">
+
+  <!-- App Container (Phone-friendly on mobile, sleek centered app on larger screens) -->
+  <div class="max-w-md mx-auto min-h-screen flex flex-col bg-white dark:bg-slate-900 shadow-2xl relative">
+
+    <!-- Top Header -->
+    <header class="px-4 pt-3 pb-2.5 border-b border-slate-200/80 dark:border-slate-800/90 sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-blue-500/20">
+            6⇄1
+          </div>
+          <div>
+            <h1 class="text-base font-bold leading-tight tracking-tight">Конвертер валют</h1>
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+              <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
+              <span id="activeProfileLabel">Офиц. / Средний курс</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Refresh Online Rates Button -->
+          <button id="btnRefreshLive" type="button" title="Обновить мировые курсы онлайн"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center gap-1.5 transition">
+            <svg id="refreshIcon" class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="refreshBtnText">Онлайн</span>
+          </button>
+
+          <!-- Install / Phone Help Modal Button -->
+          <button id="btnOpenInstallModal" type="button" title="Как установить на телефон"
+            class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </button>
+
+          <!-- Theme Toggle Button -->
+          <button id="btnToggleTheme" type="button" title="Переключить тему"
+            class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+            <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="grid grid-cols-3 gap-1 p-1 mt-2.5 bg-slate-100 dark:bg-slate-800/90 rounded-xl text-xs font-semibold">
+        <button id="tabBtnAll" type="button" data-tab="all"
+          class="tab-btn py-1.5 px-2 rounded-lg transition bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm">
+          Все 6 валют
+        </button>
+        <button id="tabBtnPair" type="button" data-tab="pair"
+          class="tab-btn py-1.5 px-2 rounded-lg transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          Пара и таблица
+        </button>
+        <button id="tabBtnRates" type="button" data-tab="rates"
+          class="tab-btn py-1.5 px-2 rounded-lg transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          Курсы и банки
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col justify-between overflow-y-auto">
+
+      <!-- ==================== TAB 1: ALL 6 CURRENCIES ==================== -->
+      <section id="viewAll" class="flex-1 flex flex-col justify-between p-3 gap-2.5">
+        
+        <!-- Rate Profile Selector Bar -->
+        <div class="flex items-center justify-between gap-1.5 bg-slate-100/80 dark:bg-slate-800/60 px-2.5 py-1.5 rounded-xl border border-slate-200/60 dark:border-slate-800">
+          <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Режим расчёта:</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-profile="official" class="profile-pill px-2 py-1 rounded-md text-[11px] font-semibold transition">
+              Офиц. / ПРБ
+            </button>
+            <button type="button" data-profile="apb_sell" class="profile-pill px-2 py-1 rounded-md text-[11px] font-semibold transition">
+              АПБ (комм.)
+            </button>
+            <button type="button" data-profile="custom" class="profile-pill px-2 py-1 rounded-md text-[11px] font-semibold transition">
+              Свой курс
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Currency Cards List -->
+        <div id="currencyCardsContainer" class="grid grid-cols-1 gap-2">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Quick Preset Chips + Built-in Mobile Keypad -->
+        <div class="mt-auto pt-1 border-t border-slate-200/80 dark:border-slate-800/80">
+          <!-- Quick Amounts Row -->
+          <div class="flex items-center justify-between gap-1.5 mb-2 overflow-x-auto no-scrollbar py-0.5">
+            <button type="button" data-preset="10" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0 transition">
+              10
+            </button>
+            <button type="button" data-preset="50" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0 transition">
+              50
+            </button>
+            <button type="button" data-preset="100" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0 transition">
+              100
+            </button>
+            <button type="button" data-preset="500" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0 transition">
+              500
+            </button>
+            <button type="button" data-preset="1000" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0 transition">
+              1 000
+            </button>
+            <button type="button" data-preset="5000" class="preset-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 shrink-0 transition">
+              5 000
+            </button>
+            <button id="btnToggleKeypad" type="button" class="ml-auto px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-semibold shrink-0 transition">
+              Клавиатура ▾
+            </button>
+          </div>
+
+          <!-- Calculator Keypad -->
+          <div id="keypadContainer" class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-key="7" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">7</button>
+            <button type="button" data-key="8" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">8</button>
+            <button type="button" data-key="9" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">9</button>
+            <button type="button" data-key="C" class="keypad-btn py-2.5 rounded-xl bg-rose-100 dark:bg-rose-950/70 hover:bg-rose-200 text-rose-600 dark:text-rose-400 text-sm font-bold transition">Сброс</button>
+
+            <button type="button" data-key="4" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">4</button>
+            <button type="button" data-key="5" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">5</button>
+            <button type="button" data-key="6" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">6</button>
+            <button type="button" data-key="BACK" class="keypad-btn py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300 text-slate-700 dark:text-slate-300 text-base font-bold flex items-center justify-center transition">⌫</button>
+
+            <button type="button" data-key="1" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">1</button>
+            <button type="button" data-key="2" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">2</button>
+            <button type="button" data-key="3" class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">3</button>
+            <button type="button" data-key="00" class="keypad-btn py-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-slate-300 text-slate-700 dark:text-slate-300 text-sm font-bold transition">00</button>
+
+            <button type="button" data-key="0" class="keypad-btn col-span-2 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-base font-bold transition">0</button>
+            <button type="button" data-key="." class="keypad-btn py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-lg font-bold transition">.</button>
+            <button id="btnCopyActive" type="button" class="keypad-btn py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition flex items-center justify-center gap-1">
+              Копировать
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: 1-ON-1 PAIR & CHEAT SHEET ==================== -->
+      <section id="viewPair" class="hidden flex-1 flex flex-col p-3.5 gap-3.5">
+        <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <!-- From Selector -->
+            <div class="flex-1">
+              <label for="pairFromSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">У меня есть</label>
+              <select id="pairFromSelect" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </select>
+            </div>
+
+            <!-- Swap Button -->
+            <div class="pt-5">
+              <button id="btnSwapPair" type="button" title="Поменять валюты местами"
+                class="w-10 h-10 rounded-xl bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center shadow-md shadow-blue-500/20 transition active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- To Selector -->
+            <div class="flex-1">
+              <label for="pairToSelect" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Я получу</label>
+              <select id="pairToSelect" class="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+              </select>
+            </div>
+          </div>
+
+          <!-- Amount Input & Result -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5">
+              <span class="text-[11px] text-slate-400 block mb-0.5">Сумма ввода</span>
+              <input id="pairAmountInput" type="number" inputmode="decimal" step="any" value="100"
+                class="w-full bg-transparent text-lg font-extrabold text-slate-900 dark:text-white focus:outline-none" />
+            </div>
+            <div class="bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 rounded-xl p-2.5">
+              <span class="text-[11px] text-blue-600 dark:text-blue-400 block mb-0.5">Итого</span>
+              <div id="pairResultOutput" class="text-lg font-extrabold text-blue-700 dark:text-blue-300 truncate">
+                —
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct & Inverse Cross-Rate Banner -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-600 dark:text-slate-300 border-t border-slate-200/70 dark:border-slate-700/60">
+            <div id="pairDirectRate" class="font-semibold">1 USD = 16.10 RUP</div>
+            <div id="pairInverseRate" class="font-semibold text-slate-500 dark:text-slate-400">1 RUP = 0.0621 USD</div>
+          </div>
+        </div>
+
+        <!-- Quick Reference Multiples Table (Шпаргалка номиналов) -->
+        <div class="flex-1 flex flex-col bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden">
+          <div class="px-3.5 py-2.5 bg-slate-100/90 dark:bg-slate-800 flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">Шпаргалка популярных сумм</h2>
+            <span class="text-[11px] text-slate-400">Нажмите на строку для подстановки</span>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-slate-200 dark:divide-slate-800 text-xs">
+            <div>
+              <div id="cheatHeaderLeft" class="px-3 py-1.5 font-bold text-slate-500 dark:text-slate-400 bg-slate-100/50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+                USD → RUP
+              </div>
+              <div id="cheatBodyLeft" class="divide-y divide-slate-200/60 dark:divide-slate-800/60"></div>
+            </div>
+            <div>
+              <div id="cheatHeaderRight" class="px-3 py-1.5 font-bold text-slate-500 dark:text-slate-400 bg-slate-100/50 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+                RUP → USD
+              </div>
+              <div id="cheatBodyRight" class="divide-y divide-slate-200/60 dark:divide-slate-800/60"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RATES & CUSTOM EDITOR ==================== -->
+      <section id="viewRates" class="hidden flex-1 flex flex-col p-3.5 gap-3.5">
+        <!-- Preset Selection Cards -->
+        <div class="space-y-2">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Выберите источник курсов</h2>
+          <div class="grid grid-cols-1 gap-2">
+            <button type="button" data-profile="official" class="rate-source-card text-left p-3 rounded-xl border transition flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold">Официальный (ПРБ / НБУ / НБМ / Forex)</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">1 USD = 16.10 RUP · 45.39 UAH · 18.00 MDL · 82.02 RUB</div>
+              </div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">Базовый</span>
+            </button>
+
+            <button type="button" data-profile="apb_sell" class="rate-source-card text-left p-3 rounded-xl border transition flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold">Коммерческий ПМР (Агропромбанк)</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Реальные обменные курсы банков и касс ПМР (1 USD = 16.35 RUP)</div>
+              </div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Кассы ПМР</span>
+            </button>
+
+            <button type="button" data-profile="custom" class="rate-source-card text-left p-3 rounded-xl border transition flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold">Свой курс (Ручная настройка)</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Введите курсы вашего обменника — они сохранятся в телефоне</div>
+              </div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Вручную</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editable Rates Table (Relative to 1 USD) -->
+        <div class="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold">Курсы валют к 1 Доллару США (USD)</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Измените любое значение ниже для пересчёта</p>
+            </div>
+            <button id="btnResetRates" type="button"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+              Сбросить
+            </button>
+          </div>
+
+          <div id="customRatesEditorList" class="space-y-2 pt-1">
+            <!-- Dynamically populated inputs for EUR, UAH, MDL, RUP, RUB per 1 USD -->
+          </div>
+        </div>
+
+        <!-- Direct RUP (ПМР) Cross-Rates Reference Card -->
+        <div class="bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            Стоимость в Рублях ПМР (RUP) по текущему режиму
+          </h3>
+          <div id="rupReferenceGrid" class="grid grid-cols-2 gap-2 text-xs">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-full shadow-lg text-xs font-semibold">
+      Скопировано в буфер обмена
+    </div>
+
+    <!-- Modal: How to install on phone -->
+    <div id="installModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-bold">Как установить на телефон</h3>
+          <button id="btnCloseInstallModal" type="button" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 dark:hover:text-white">
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Это приложение работает прямо в браузере и запоминает выбранные суммы и ваши курсы валют.
+        </p>
+        <div class="space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="font-bold text-blue-600 dark:text-blue-400 mb-0.5">📱 На Android (Chrome):</div>
+            <div class="text-slate-600 dark:text-slate-300">Откройте скачанный HTML-файл в браузере Chrome → нажмите меню <b>⋮</b> (три точки) → <b>«Добавить на главный экран»</b>.</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
+            <div class="font-bold text-indigo-600 dark:text-indigo-400 mb-0.5">🍏 На iPhone (Safari):</div>
+            <div class="text-slate-600 dark:text-slate-300">Нажмите кнопку <b>«Поделиться»</b> внизу экрана → выберите <b>«На экран "Домой"»</b>.</div>
+          </div>
+        </div>
+        <button id="btnCloseInstallModalBottom" type="button" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition">
+          Понятно
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Currency metadata
+      const CURRENCIES = [
+        { code: 'USD', name: 'Доллар США', short: 'Доллар', symbol: '$', badge: '🇺🇸', badgeBg: 'bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300' },
+        { code: 'EUR', name: 'Евро', short: 'Евро', symbol: '€', badge: '🇪🇺', badgeBg: 'bg-indigo-100 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300' },
+        { code: 'UAH', name: 'Украинская гривна', short: 'Гривна', symbol: '₴', badge: '🇺🇦', badgeBg: 'bg-amber-100 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300' },
+        { code: 'MDL', name: 'Молдавский лей', short: 'Лей РМ', symbol: 'L', badge: '🇲🇩', badgeBg: 'bg-yellow-100 dark:bg-yellow-950/80 text-yellow-700 dark:text-yellow-300' },
+        { code: 'RUP', name: 'Рубль ПМР', short: 'Рубль ПМР', symbol: 'р.', badge: 'ПМР', badgeBg: 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300' },
+        { code: 'RUB', name: 'Российский рубль', short: 'Рубль РФ', symbol: '₽', badge: '🇷🇺', badgeBg: 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300' }
+      ];
+
+      // Preset exchange rate profiles (Units per 1 USD)
+      // Verified against PRB (cbpmr.net), Agroprombank (agroprombank.com), NBU, NBM, Xe as of Nov 2026
+      const PRESET_PROFILES = {
+        official: {
+          label: 'Офиц. / ПРБ и межбанк',
+          ratesPerUsd: {
+            USD: 1,
+            EUR: 0.8961,   // 1 EUR = 1.116 USD (18.0223 RUP / 16.10 RUP)
+            UAH: 45.39,    // 1 USD = 45.39 UAH
+            MDL: 18.00,    // 1 USD = 18.00 MDL
+            RUP: 16.10,    // Официальный курс ПРБ: 1 USD = 16.1000 RUP
+            RUB: 82.02     // Кросс-курс ПРБ: 16.10 / 0.1963 = 82.02 RUB
+          }
+        },
+        apb_sell: {
+          label: 'Агропромбанк ПМР (комм.)',
+          ratesPerUsd: {
+            USD: 1,
+            EUR: 0.8940,   // ~18.30 RUP средн. к 16.35 RUP
+            UAH: 47.18,    // 16.35 / 0.3465 (средн. 0.330-0.363 RUP за 1 UAH)
+            MDL: 17.96,    // 16.35 / 0.910 (средн. 0.88-0.94 RUP за 1 MDL)
+            RUP: 16.35,    // Коммерческий курс АПБ Онлайн: 16.35 RUP за 1 USD
+            RUB: 85.15     // 16.35 / 0.192 (средн. 0.182-0.202 RUP за 1 RUB)
+          }
+        }
+      };
+
+      // Application state
+      const state = {
+        activeTab: 'all',
+        activeProfile: 'official',
+        activeCurrency: 'USD',
+        amountStr: '100',
+        freshSelection: true,
+        keypadOpen: true,
+        pairFrom: 'USD',
+        pairTo: 'RUP',
+        pairAmount: 100,
+        customRatesPerUsd: { ...PRESET_PROFILES.official.ratesPerUsd }
+      };
+
+      // Safe localStorage helpers
+      function loadSavedState() {
+        try {
+          const saved = localStorage.getItem('valuta_6in1_state_v1');
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed.activeProfile) state.activeProfile = parsed.activeProfile;
+            if (parsed.activeCurrency) state.activeCurrency = parsed.activeCurrency;
+            if (parsed.amountStr) state.amountStr = String(parsed.amountStr);
+            if (parsed.pairFrom) state.pairFrom = parsed.pairFrom;
+            if (parsed.pairTo) state.pairTo = parsed.pairTo;
+            if (typeof parsed.keypadOpen === 'boolean') state.keypadOpen = parsed.keypadOpen;
+            if (parsed.customRatesPerUsd && typeof parsed.customRatesPerUsd === 'object') {
+              state.customRatesPerUsd = {
+                ...PRESET_PROFILES.official.ratesPerUsd,
+                ...parsed.customRatesPerUsd,
+                USD: 1
+              };
+            }
+          }
+          const savedTheme = localStorage.getItem('valuta_6in1_theme');
+          if (savedTheme === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (err) {
+          // Ignore storage blocks inside restricted iframes
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem('valuta_6in1_state_v1', JSON.stringify({
+            activeProfile: state.activeProfile,
+            activeCurrency: state.activeCurrency,
+            amountStr: state.amountStr,
+            pairFrom: state.pairFrom,
+            pairTo: state.pairTo,
+            keypadOpen: state.keypadOpen,
+            customRatesPerUsd: state.customRatesPerUsd
+          }));
+        } catch (err) {
+          // Ignore storage blocks
+        }
+      }
+
+      // Get active rates map (units per 1 USD)
+      function getCurrentRatesPerUsd() {
+        if (state.activeProfile === 'custom') {
+          return state.customRatesPerUsd;
+        }
+        return PRESET_PROFILES[state.activeProfile]
+          ? PRESET_PROFILES[state.activeProfile].ratesPerUsd
+          : PRESET_PROFILES.official.ratesPerUsd;
+      }
+
+      // Convert between any two currencies
+      function convert(amount, fromCode, toCode) {
+        const rates = getCurrentRatesPerUsd();
+        const fromRate = rates[fromCode] || 1;
+        const toRate = rates[toCode] || 1;
+        if (fromCode === toCode) return amount;
+        const inUsd = amount / fromRate;
+        return inUsd * toRate;
+      }
+
+      // Format number cleanly for display
+      function formatMoney(val, isRate) {
+        if (!isFinite(val) || isNaN(val)) return '0';
+        const abs = Math.abs(val);
+        let decimals = 2;
+        if (isRate) {
+          if (abs >= 100) decimals = 2;
+          else if (abs >= 1) decimals = 4;
+          else decimals = 4;
+        } else {
+          if (abs === 0) return '0';
+          if (abs >= 1000) decimals = 2;
+          else if (abs >= 1) decimals = 2;
+          else decimals = 4;
+        }
+        const parts = val.toFixed(decimals).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        if (parts[1]) {
+          parts[1] = parts[1].replace(/0+$/, '');
+        }
+        return parts[1] ? parts[0] + '.' + parts[1] : parts[0];
+      }
+
+      function getNumericAmount() {
+        const cleaned = String(state.amountStr).replace(/\s/g, '').replace(',', '.');
+        const num = parseFloat(cleaned);
+        return isFinite(num) && num >= 0 ? num : 0;
+      }
+
+      // Show toast notification
+      let toastTimer = null;
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        if (!banner) return;
+        banner.textContent = msg;
+        banner.classList.remove('opacity-0');
+        banner.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          banner.classList.remove('opacity-100');
+          banner.classList.add('opacity-0');
+        }, 1800);
+      }
+
+      function copyText(text, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast('Скопировано: ' + label);
+            }).catch(() => fallbackCopy(text, label));
+          } else {
+            fallbackCopy(text, label);
+          }
+        } catch (e) {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Скопировано: ' + label);
+        } catch (err) {
+          showToast('Значение: ' + label);
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Render Profile Pills & Header Label
+      function renderProfileIndicators() {
+        const labelEl = document.getElementById('activeProfileLabel');
+        if (state.activeProfile === 'official') {
+          labelEl.textContent = PRESET_PROFILES.official.label;
+        } else if (state.activeProfile === 'apb_sell') {
+          labelEl.textContent = PRESET_PROFILES.apb_sell.label;
+        } else {
+          labelEl.textContent = 'Свой пользовательский курс';
+        }
+
+        document.querySelectorAll('.profile-pill').forEach(btn => {
+          const prof = btn.getAttribute('data-profile');
+          if (prof === state.activeProfile) {
+            btn.className = 'profile-pill px-2 py-1 rounded-md text-[11px] font-semibold transition bg-blue-600 text-white shadow-sm';
+          } else {
+            btn.className = 'profile-pill px-2 py-1 rounded-md text-[11px] font-semibold transition text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+          }
+        });
+
+        document.querySelectorAll('.rate-source-card').forEach(card => {
+          const prof = card.getAttribute('data-profile');
+          if (prof === state.activeProfile) {
+            card.className = 'rate-source-card text-left p-3 rounded-xl border-2 border-blue-500 bg-blue-50/50 dark:bg-blue-950/30 transition flex items-center justify-between';
+          } else {
+            card.className = 'rate-source-card text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 transition flex items-center justify-between';
+          }
+        });
+      }
+
+      // Render all 6 currency cards in Tab 1
+      function renderCurrencyCards() {
+        const container = document.getElementById('currencyCardsContainer');
+        const baseAmount = getNumericAmount();
+        const activeCode = state.activeCurrency;
+
+        container.innerHTML = '';
+
+        CURRENCIES.forEach(curr => {
+          const isActive = curr.code === activeCode;
+          const convertedVal = isActive ? baseAmount : convert(baseAmount, activeCode, curr.code);
+          const displayVal = isActive ? state.amountStr : formatMoney(convertedVal, false);
+
+          // Cross-rate subtitle
+          const oneActiveToCurr = convert(1, activeCode, curr.code);
+          const oneCurrToActive = convert(1, curr.code, activeCode);
+          const rateSubtext = isActive
+            ? 'Активная валюта ввода'
+            : `1 ${activeCode} = ${formatMoney(oneActiveToCurr, true)} ${curr.code}  ·  1 ${curr.code} = ${formatMoney(oneCurrToActive, true)} ${activeCode}`;
+
+          const card = document.createElement('div');
+          card.setAttribute('data-currency-card', curr.code);
+          card.className = isActive
+            ? 'active-card-ring rounded-xl p-2.5 bg-blue-50/60 dark:bg-slate-800/90 border border-blue-500 transition cursor-pointer flex items-center justify-between gap-2'
+            : 'rounded-xl p-2.5 bg-slate-50 hover:bg-slate-100/90 dark:bg-slate-800/40 dark:hover:bg-slate-800/75 border border-slate-200/80 dark:border-slate-800 transition cursor-pointer flex items-center justify-between gap-2';
+
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl ${curr.badgeBg} flex items-center justify-center font-extrabold text-xs shrink-0 shadow-sm">
+                ${curr.badge}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-extrabold text-sm text-slate-900 dark:text-white">${curr.code}</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 truncate">${curr.name}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 dark:text-slate-400 truncate mt-0.5">
+                  ${rateSubtext}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="text-right">
+                ${isActive ? `
+                  <div class="flex items-baseline justify-end gap-1">
+                    <input id="activeInlineInput" type="text" inputmode="decimal" value="${displayVal}"
+                      aria-label="Сумма в ${curr.code}"
+                      class="w-28 sm:w-36 text-right bg-transparent font-extrabold text-lg text-blue-600 dark:text-blue-400 focus:outline-none border-b border-blue-400/60" />
+                    <span class="text-xs font-bold text-blue-500">${curr.symbol}</span>
+                  </div>
+                ` : `
+                  <div class="flex items-baseline justify-end gap-1">
+                    <span class="font-extrabold text-base sm:text-lg text-slate-900 dark:text-slate-100">${displayVal}</span>
+                    <span class="text-xs font-semibold text-slate-400">${curr.symbol}</span>
+                  </div>
+                `}
+              </div>
+              <button type="button" data-copy-code="${curr.code}" data-copy-val="${convertedVal.toFixed(2)}"
+                title="Скопировать сумму в ${curr.code}"
+                class="copy-card-btn p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
+          `;
+
+          // Card click selects currency
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.copy-card-btn') || e.target.tagName === 'INPUT') {
+              return;
+            }
+            if (state.activeCurrency !== curr.code) {
+              // Carry over either current converted amount or keep clean number
+              const currentConverted = convert(getNumericAmount(), state.activeCurrency, curr.code);
+              state.activeCurrency = curr.code;
+              state.amountStr = currentConverted > 0 ? String(Math.round(currentConverted * 100) / 100) : '100';
+              state.freshSelection = true;
+              saveState();
+              renderAll();
+            }
+          });
+
+          container.appendChild(card);
+        });
+
+        // Attach listener to inline input
+        const inlineInput = document.getElementById('activeInlineInput');
+        if (inlineInput) {
+          inlineInput.addEventListener('input', (e) => {
+            const raw = e.target.value.replace(/[^0-9.,]/g, '').replace(',', '.');
+            state.amountStr = raw || '0';
+            state.freshSelection = false;
+            saveState();
+            updateNonActiveCardsOnly();
+          });
+          inlineInput.addEventListener('focus', () => {
+            inlineInput.select();
+          });
+        }
+
+        // Attach copy listeners
+        container.querySelectorAll('.copy-card-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const code = btn.getAttribute('data-copy-code');
+            const val = btn.getAttribute('data-copy-val');
+            copyText(val, `${val} ${code}`);
+          });
+        });
+      }
+
+      // Fast partial update when typing inside the inline input so focus isn't lost
+      function updateNonActiveCardsOnly() {
+        const baseAmount = getNumericAmount();
+        const activeCode = state.activeCurrency;
+        const container = document.getElementById('currencyCardsContainer');
+        if (!container) return;
+
+        CURRENCIES.forEach(curr => {
+          if (curr.code === activeCode) return;
+          const card = container.querySelector(`[data-currency-card="${curr.code}"]`);
+          if (!card) return;
+          const convertedVal = convert(baseAmount, activeCode, curr.code);
+          const amountSpan = card.querySelector('span.font-extrabold.text-base');
+          if (amountSpan) {
+            amountSpan.textContent = formatMoney(convertedVal, false);
+          }
+          const copyBtn = card.querySelector('.copy-card-btn');
+          if (copyBtn) {
+            copyBtn.setAttribute('data-copy-val', convertedVal.toFixed(2));
+          }
+        });
+      }
+
+      // Render Tab 2: 1-on-1 Pair & Cheat Sheet Table
+      function initPairSelects() {
+        const fromSel = document.getElementById('pairFromSelect');
+        const toSel = document.getElementById('pairToSelect');
+        fromSel.innerHTML = '';
+        toSel.innerHTML = '';
+
+        CURRENCIES.forEach(c => {
+          const opt1 = document.createElement('option');
+          opt1.value = c.code;
+          opt1.textContent = `${c.code} — ${c.short} (${c.symbol})`;
+          fromSel.appendChild(opt1);
+
+          const opt2 = document.createElement('option');
+          opt2.value = c.code;
+          opt2.textContent = `${c.code} — ${c.short} (${c.symbol})`;
+          toSel.appendChild(opt2);
+        });
+
+        fromSel.value = state.pairFrom;
+        toSel.value = state.pairTo;
+      }
+
+      function renderPairView() {
+        const fromSel = document.getElementById('pairFromSelect');
+        const toSel = document.getElementById('pairToSelect');
+        if (fromSel && fromSel.value !== state.pairFrom) fromSel.value = state.pairFrom;
+        if (toSel && toSel.value !== state.pairTo) toSel.value = state.pairTo;
+
+        const fromCurr = CURRENCIES.find(c => c.code === state.pairFrom) || CURRENCIES[0];
+        const toCurr = CURRENCIES.find(c => c.code === state.pairTo) || CURRENCIES[4];
+
+        const amountInput = document.getElementById('pairAmountInput');
+        const amt = parseFloat(amountInput.value) || 0;
+        const result = convert(amt, fromCurr.code, toCurr.code);
+
+        document.getElementById('pairResultOutput').textContent = `${formatMoney(result, false)} ${toCurr.symbol}`;
+
+        const direct = convert(1, fromCurr.code, toCurr.code);
+        const inverse = convert(1, toCurr.code, fromCurr.code);
+        document.getElementById('pairDirectRate').textContent = `1 ${fromCurr.code} = ${formatMoney(direct, true)} ${toCurr.code}`;
+        document.getElementById('pairInverseRate').textContent = `1 ${toCurr.code} = ${formatMoney(inverse, true)} ${fromCurr.code}`;
+
+        // Render Cheat Sheet Table
+        document.getElementById('cheatHeaderLeft').textContent = `${fromCurr.code} → ${toCurr.code}`;
+        document.getElementById('cheatHeaderRight').textContent = `${toCurr.code} → ${fromCurr.code}`;
+
+        const steps = [1, 5, 10, 20, 50, 100, 250, 500, 1000, 5000];
+        const leftBody = document.getElementById('cheatBodyLeft');
+        const rightBody = document.getElementById('cheatBodyRight');
+        leftBody.innerHTML = '';
+        rightBody.innerHTML = '';
+
+        steps.forEach(step => {
+          const leftVal = convert(step, fromCurr.code, toCurr.code);
+          const rowL = document.createElement('button');
+          rowL.type = 'button';
+          rowL.className = 'w-full px-3 py-1.5 flex items-center justify-between hover:bg-blue-50 dark:hover:bg-slate-800 transition text-left';
+          rowL.innerHTML = `
+            <span class="font-semibold text-slate-700 dark:text-slate-300">${step} ${fromCurr.symbol}</span>
+            <span class="font-bold text-blue-600 dark:text-blue-400">${formatMoney(leftVal, false)} ${toCurr.symbol}</span>
+          `;
+          rowL.addEventListener('click', () => {
+            amountInput.value = step;
+            renderPairView();
+          });
+          leftBody.appendChild(rowL);
+
+          const rightVal = convert(step, toCurr.code, fromCurr.code);
+          const rowR = document.createElement('button');
+          rowR.type = 'button';
+          rowR.className = 'w-full px-3 py-1.5 flex items-center justify-between hover:bg-blue-50 dark:hover:bg-slate-800 transition text-left';
+          rowR.innerHTML = `
+            <span class="font-semibold text-slate-700 dark:text-slate-300">${step} ${toCurr.symbol}</span>
+            <span class="font-bold text-emerald-600 dark:text-emerald-400">${formatMoney(rightVal, false)} ${fromCurr.symbol}</span>
+          `;
+          rowR.addEventListener('click', () => {
+            state.pairFrom = toCurr.code;
+            state.pairTo = fromCurr.code;
+            amountInput.value = step;
+            saveState();
+            renderPairView();
+          });
+          rightBody.appendChild(rowR);
+        });
+      }
+
+      // Render Tab 3: Custom Rates Editor & RUP Cross-Rate Grid
+      function renderRatesEditor() {
+        const listEl = document.getElementById('customRatesEditorList');
+        const rates = getCurrentRatesPerUsd();
+        listEl.innerHTML = '';
+
+        CURRENCIES.filter(c => c.code !== 'USD').forEach(curr => {
+          const currentVal = rates[curr.code] || 1;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700';
+          row.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg ${curr.badgeBg} flex items-center justify-center font-bold text-[11px]">${curr.badge}</span>
+              <div>
+                <div class="text-xs font-bold">1 USD в ${curr.code}</div>
+                <div class="text-[10px] text-slate-400">${curr.name}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input type="number" step="any" data-edit-rate="${curr.code}" value="${Number(currentVal.toFixed(4))}"
+                class="w-24 text-right font-bold text-sm px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span class="text-xs font-semibold text-slate-400 w-5">${curr.symbol}</span>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+
+        listEl.querySelectorAll('input[data-edit-rate]').forEach(inp => {
+          inp.addEventListener('input', (e) => {
+            const code = e.target.getAttribute('data-edit-rate');
+            const val = parseFloat(e.target.value);
+            if (isFinite(val) && val > 0) {
+              // Copy active profile rates into custom before modifying
+              const base = { ...getCurrentRatesPerUsd() };
+              base[code] = val;
+              state.customRatesPerUsd = base;
+              state.activeProfile = 'custom';
+              saveState();
+              renderProfileIndicators();
+              renderRupReferenceGrid();
+              renderCurrencyCards();
+              renderPairView();
+            }
+          });
+        });
+
+        renderRupReferenceGrid();
+      }
+
+      function renderRupReferenceGrid() {
+        const grid = document.getElementById('rupReferenceGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        CURRENCIES.filter(c => c.code !== 'RUP').forEach(curr => {
+          const valInRup = convert(1, curr.code, 'RUP');
+          const box = document.createElement('div');
+          box.className = 'p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between';
+          box.innerHTML = `
+            <span class="font-semibold text-slate-600 dark:text-slate-300">1 ${curr.code}</span>
+            <span class="font-extrabold text-emerald-600 dark:text-emerald-400">${formatMoney(valInRup, true)} р. ПМР</span>
+          `;
+          grid.appendChild(box);
+        });
+      }
+
+      // Handle Keypad input
+      function handleKeypadPress(key) {
+        if (key === 'C') {
+          state.amountStr = '0';
+          state.freshSelection = false;
+        } else if (key === 'BACK') {
+          if (state.freshSelection) {
+            state.amountStr = '0';
+            state.freshSelection = false;
+          } else if (state.amountStr.length > 1) {
+            state.amountStr = state.amountStr.slice(0, -1);
+          } else {
+            state.amountStr = '0';
+          }
+        } else if (key === '.') {
+          if (state.freshSelection) {
+            state.amountStr = '0.';
+            state.freshSelection = false;
+          } else if (!state.amountStr.includes('.')) {
+            state.amountStr += '.';
+          }
+        } else {
+          // Digit or '00'
+          if (state.freshSelection || state.amountStr === '0') {
+            state.amountStr = (key === '00') ? '0' : key;
+            state.freshSelection = false;
+          } else if (state.amountStr.replace('.', '').length < 11) {
+            state.amountStr += key;
+          }
+        }
+        saveState();
+        renderCurrencyCards();
+      }
+
+      // Switch main tabs
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        const views = {
+          all: document.getElementById('viewAll'),
+          pair: document.getElementById('viewPair'),
+          rates: document.getElementById('viewRates')
+        };
+
+        Object.keys(views).forEach(k => {
+          if (k === tabId) {
+            views[k].classList.remove('hidden');
+          } else {
+            views[k].classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const t = btn.getAttribute('data-tab');
+          if (t === tabId) {
+            btn.className = 'tab-btn py-1.5 px-2 rounded-lg transition bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm';
+          } else {
+            btn.className = 'tab-btn py-1.5 px-2 rounded-lg transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          }
+        });
+
+        if (tabId === 'pair') renderPairView();
+        if (tabId === 'rates') renderRatesEditor();
+      }
+
+      // Fetch live global exchange rates for USD, EUR, UAH, MDL, RUB
+      async function refreshLiveRates() {
+        const icon = document.getElementById('refreshIcon');
+        const txt = document.getElementById('refreshBtnText');
+        icon.classList.add('animate-spin');
+        txt.textContent = 'Загрузка...';
+
+        try {
+          const res = await fetch('https://open.er-api.com/v6/latest/USD');
+          if (!res.ok) throw new Error('Network error');
+          const data = await res.json();
+          if (data && data.rates) {
+            if (data.rates.EUR) PRESET_PROFILES.official.ratesPerUsd.EUR = data.rates.EUR;
+            if (data.rates.UAH) PRESET_PROFILES.official.ratesPerUsd.UAH = data.rates.UAH;
+            if (data.rates.MDL) PRESET_PROFILES.official.ratesPerUsd.MDL = data.rates.MDL;
+            if (data.rates.RUB) PRESET_PROFILES.official.ratesPerUsd.RUB = data.rates.RUB;
+
+            state.activeProfile = 'official';
+            saveState();
+            renderAll();
+            showToast('Курсы USD, EUR, UAH, MDL, RUB обновлены онлайн');
+          }
+        } catch (err) {
+          showToast('Используются актуальные встроенные курсы');
+        } finally {
+          icon.classList.remove('animate-spin');
+          txt.textContent = 'Онлайн';
+        }
+      }
+
+      function renderKeypadVisibility() {
+        const kp = document.getElementById('keypadContainer');
+        const btn = document.getElementById('btnToggleKeypad');
+        if (state.keypadOpen) {
+          kp.classList.remove('hidden');
+          btn.textContent = 'Клавиатура ▾';
+        } else {
+          kp.classList.add('hidden');
+          btn.textContent = 'Клавиатура ▴';
+        }
+      }
+
+      function renderAll() {
+        renderProfileIndicators();
+        renderCurrencyCards();
+        renderKeypadVisibility();
+        renderPairView();
+        renderRatesEditor();
+      }
+
+      // Initialize Event Listeners
+      function initEvents() {
+        // Tab buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            switchTab(btn.getAttribute('data-tab'));
+          });
+        });
+
+        // Profile buttons (both in Tab 1 and Tab 3)
+        document.querySelectorAll('[data-profile]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const prof = btn.getAttribute('data-profile');
+            state.activeProfile = prof;
+            saveState();
+            renderAll();
+          });
+        });
+
+        // Preset amount chips
+        document.querySelectorAll('.preset-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            state.amountStr = chip.getAttribute('data-preset');
+            state.freshSelection = true;
+            saveState();
+            renderCurrencyCards();
+          });
+        });
+
+        // Keypad toggle
+        document.getElementById('btnToggleKeypad').addEventListener('click', () => {
+          state.keypadOpen = !state.keypadOpen;
+          saveState();
+          renderKeypadVisibility();
+        });
+
+        // Keypad keys
+        document.querySelectorAll('.keypad-btn[data-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            handleKeypadPress(btn.getAttribute('data-key'));
+          });
+        });
+
+        // Copy active currency summary
+        document.getElementById('btnCopyActive').addEventListener('click', () => {
+          const baseAmt = getNumericAmount();
+          const activeCode = state.activeCurrency;
+          const summary = CURRENCIES.map(c => {
+            const v = convert(baseAmt, activeCode, c.code);
+            return `${c.code}: ${formatMoney(v, false)} ${c.symbol}`;
+          }).join(' | ');
+          copyText(summary, `${formatMoney(baseAmt, false)} ${activeCode} во всех валютах`);
+        });
+
+        // Pair tab controls
+        document.getElementById('pairFromSelect').addEventListener('change', (e) => {
+          state.pairFrom = e.target.value;
+          saveState();
+          renderPairView();
+        });
+
+        document.getElementById('pairToSelect').addEventListener('change', (e) => {
+          state.pairTo = e.target.value;
+          saveState();
+          renderPairView();
+        });
+
+        document.getElementById('btnSwapPair').addEventListener('click', () => {
+          const tmp = state.pairFrom;
+          state.pairFrom = state.pairTo;
+          state.pairTo = tmp;
+          saveState();
+          renderPairView();
+        });
+
+        document.getElementById('pairAmountInput').addEventListener('input', () => {
+          renderPairView();
+        });
+
+        // Reset custom rates
+        document.getElementById('btnResetRates').addEventListener('click', () => {
+          state.customRatesPerUsd = { ...PRESET_PROFILES.official.ratesPerUsd };
+          state.activeProfile = 'official';
+          saveState();
+          renderAll();
+          showToast('Курсы сброшены к официальным');
+        });
+
+        // Refresh online button
+        document.getElementById('btnRefreshLive').addEventListener('click', refreshLiveRates);
+
+        // Theme toggle
+        document.getElementById('btnToggleTheme').addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('valuta_6in1_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+
+        // Install modal
+        const modal = document.getElementById('installModal');
+        document.getElementById('btnOpenInstallModal').addEventListener('click', () => {
+          modal.classList.remove('hidden');
+        });
+        document.getElementById('btnCloseInstallModal').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+        document.getElementById('btnCloseInstallModalBottom').addEventListener('click', () => {
+          modal.classList.add('hidden');
+        });
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      }
+
+      
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Boot application
+      window.addEventListener('DOMContentLoaded', () => {
+        loadSavedState();
+        initPairSelects();
+        initEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
