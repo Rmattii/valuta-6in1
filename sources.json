@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-29",
+  "note": "Внешний модуль источников курсов для приложения Валюты 6в1. Если банк сменил адрес или разметку, обновите этот файл на GitHub — пересобирать APK не нужно.",
+  "sources": {
+    "forex": {
+      "enabled": true,
+      "type": "json_open_er",
+      "label": "Мировой средний (open.er-api.com)",
+      "url": "https://open.er-api.com/v6/latest/USD"
+    },
+    "ua_privat": {
+      "enabled": true,
+      "type": "json_privatbank",
+      "label": "Украина · ПриватБанк (касса)",
+      "url": "https://api.privatbank.ua/p24api/pubinfo?exchange&coursid=5"
+    },
+    "ru_cbr": {
+      "enabled": true,
+      "type": "json_cbr",
+      "label": "Россия · ЦБ РФ + спред банка",
+      "url": "https://www.cbr-xml-daily.ru/daily_json.js",
+      "bankBuySpread": 0.975,
+      "bankSaleSpread": 1.030
+    },
+    "md_bank": {
+      "enabled": true,
+      "type": "derived_spread",
+      "label": "Молдова · MAIB (ориентир от онлайн-базы)",
+      "buySpread": 0.985,
+      "saleSpread": 1.015
+    },
+    "pmr_apb": {
+      "enabled": true,
+      "type": "regex_html",
+      "label": "ПМР · Агропромбанк (касса)",
+      "url": "https://www.agroprombank.com/eshche/poleznoe/kursy-valyut/",
+      "usdBuyRegex": "USD[^0-9]{0,60}(16[.,]\\d{2})",
+      "usdSaleRegex": "USD[^0-9]{0,60}16[.,]\\d{2}[^0-9]{0,40}(16[.,]\\d{2})",
+      "fallbackBuy": 16.30,
+      "fallbackSale": 16.35
+    }
+  }
+}
