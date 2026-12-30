@@ -46,6 +46,9 @@ jobs:
           mkdir -p app/src/main/res/mipmap-xxxhdpi
 
           cp index.html app/src/main/assets/index.html
+          if [ -f sources.json ]; then
+            cp sources.json app/src/main/assets/sources.json
+          fi
 
           cat << 'EOF' > settings.gradle
           pluginManagement {
@@ -87,8 +90,8 @@ jobs:
                   applicationId "com.rmattii.valuta6in1"
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName "1.0"
+                  versionCode 2
+                  versionName "2.0"
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -132,9 +135,17 @@ jobs:
           import android.graphics.Color;
           import android.os.Bundle;
           import android.view.Window;
+          import android.webkit.JavascriptInterface;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import android.webkit.WebViewClient;
+          import org.json.JSONObject;
+
+          import java.io.BufferedReader;
+          import java.io.InputStreamReader;
+          import java.net.HttpURLConnection;
+          import java.net.URL;
+          import java.nio.charset.StandardCharsets;
 
           public class MainActivity extends Activity {
               private WebView webView;
@@ -158,9 +169,63 @@ jobs:
                   settings.setCacheMode(WebSettings.LOAD_DEFAULT);
                   settings.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
 
+                  webView.addJavascriptInterface(new NativeHttpBridge(), "AndroidNative");
                   webView.setWebViewClient(new WebViewClient());
                   webView.loadUrl("file:///android_asset/index.html");
                   setContentView(webView);
+              }
+
+              private class NativeHttpBridge {
+                  @JavascriptInterface
+                  public void fetchUrl(final String reqId, final String urlStr) {
+                      new Thread(() -> {
+                          HttpURLConnection conn = null;
+                          boolean ok = false;
+                          String payload = "";
+                          try {
+                              URL url = new URL(urlStr);
+                              conn = (HttpURLConnection) url.openConnection();
+                              conn.setRequestMethod("GET");
+                              conn.setConnectTimeout(8000);
+                              conn.setReadTimeout(8000);
+                              conn.setInstanceFollowRedirects(true);
+                              conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) Valuta6in1/2.0");
+                              conn.setRequestProperty("Accept", "application/json,text/html,*/*");
+                              int code = conn.getResponseCode();
+                              if (code >= 200 && code < 300) {
+                                  BufferedReader reader = new BufferedReader(
+                                      new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8)
+                                  );
+                                  StringBuilder sb = new StringBuilder();
+                                  String line;
+                                  int maxChars = 400000;
+                                  while ((line = reader.readLine()) != null && sb.length() < maxChars) {
+                                      sb.append(line).append('\n');
+                                  }
+                                  reader.close();
+                                  payload = sb.toString();
+                                  ok = true;
+                              } else {
+                                  payload = "HTTP " + code;
+                              }
+                          } catch (Exception e) {
+                              payload = e.getMessage() != null ? e.getMessage() : "network_error";
+                          } finally {
+                              if (conn != null) conn.disconnect();
+                          }
+
+                          final boolean finalOk = ok;
+                          final String jsCall = "window.__nativeFetchResolve && window.__nativeFetchResolve("
+                              + JSONObject.quote(reqId) + ","
+                              + (finalOk ? "true" : "false") + ","
+                              + JSONObject.quote(payload) + ");";
+                          runOnUiThread(() -> {
+                              if (webView != null) {
+                                  webView.evaluateJavascript(jsCall, null);
+                              }
+                          });
+                      }).start();
+                  }
               }
 
               @Override
@@ -177,31 +242,26 @@ jobs:
           python3 - << 'PY'
           import struct, zlib
 
-          # Zero-dependency pure Python PNG generator for a rounded blue launcher icon with white "6⇄1" mark
           def write_png(path, size):
               rows = []
               r_corner = size * 0.22
               for y in range(size):
                   row = bytearray([0])
                   for x in range(size):
-                      # Rounded rect alpha mask
                       cx = min(max(x, r_corner), size - 1 - r_corner)
                       cy = min(max(y, r_corner), size - 1 - r_corner)
                       dx, dy = x - cx, y - cy
                       if dx * dx + dy * dy > r_corner * r_corner:
                           row.extend((0, 0, 0, 0))
                           continue
-                      # Diagonal blue-to-indigo gradient
                       t = (x + y) / (2.0 * max(1, size - 1))
                       rr = int(37 + (79 - 37) * t)
                       gg = int(99 + (70 - 99) * t)
                       bb = int(235 + (229 - 235) * t)
-                      # Simple crisp exchange arrows / coin badge in center
                       nx = (x - size * 0.5) / (size * 0.5)
                       ny = (y - size * 0.5) / (size * 0.5)
                       dist = (nx * nx + ny * ny) ** 0.5
                       in_ring = 0.52 <= dist <= 0.62
-                      # Two horizontal exchange bars inside ring
                       top_bar = (-0.30 <= nx <= 0.30) and (-0.22 <= ny <= -0.10)
                       bot_bar = (-0.30 <= nx <= 0.30) and (0.10 <= ny <= 0.22)
                       top_tip = (0.14 <= nx <= 0.34) and (abs(ny + 0.16) <= (0.34 - nx) * 0.9)
